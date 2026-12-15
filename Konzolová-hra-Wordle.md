@@ -1,3 +1,28 @@
 # Konzolová hra Wordle
 ***
-## 1. Popis problému a zadán
+## 1. Popis problému a zadání
+
+***
+
+Hra Wordle spočívá v hádání slova na omezený počet pokusů. Po každém tipu hráč získá zpětnou vazbu (barevnou či textovou) o tom, která písmena se ve slově nacházejí a zda jsou na správné pozici. Hra nabízí různé délky slov, modifikace hry, vysvětlení jak hrát a zobrazení nápovědy.
+Cílem projektu je vytvořit konzolovou aplikaci v C#, která tuto hru simuluje. Program bude postupně rozšiřován od jednoduchého funkčního modelu až po interaktivní hru s různými vizuálním zpracováním, doplňky a herními režimy.
+
+### Požadavky na výslednou aplikaci
+
+• Základní verze hry bude pracovat s 5písmenným slovem a 6 pokusy; později bude možné volit délku slova (4, 5, nebo 6 písmen).
+• Hráč si na začátku vybere alespoň ze dvou režimů zobrazení výsledků – barevně, nebo textově (slovy).
+• Uživatel bude moci zadávat jednotlivé tipy na slovo prostřednictvím klávesnice.
+• Program bude automaticky vyhodnocovat zadané slovo a určovat správnost jednotlivých písmen i jejich pozic.
+• Během hry bude možné využít nápovědu, která hráči pomůže, ale zároveň ho bude stát jeden pokus.
+• Pokročilá verze umožní výběr z více herních variant: klasický režim, Hard Mode (povinné využití již uhodnutých písmen) a hru na čas.
+• Program bude z hlavního menu nabízet přehledný návod „Jak hrát“, který uživateli vysvětlí pravidla.
+• Program bude kontrolovat vstupy (např. délku a platnost zadaného slova) a umožní opakované spuštění nové hry bez ukončení aplikace.
+
+***
+
+## Etapy vývoje projektu
+
+1. Etapa: Základní hratelná verze (MVP): Implementace klasického režimu (5 písmen, 6 pokusů), volba režimu zobrazení výsledků (barevně nebo textově), možnost využít nápovědu za cenu jednoho pokusu a obrazovka „Jak hrát“ dostupná z hlavního menu.
+2. Etapa: Rozšíření slovní zásoby: Přidání možnosti zvolit si před hrou délku hádaného slova (4, 5, nebo 6 písmen) a úprava herní plochy i vyhodnocování pro různé délky.
+3. Etapa: Pokročilé herní modifikace: Doplnění speciálních herních variant – Hard Mode (povinné využití již uhodnutých písmen v dalších tazích) a hra na čas.
+
