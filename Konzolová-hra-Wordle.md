@@ -18,6 +18,9 @@ Cílem projektu je vytvořit konzolovou aplikaci v C#, která tuto hru simuluje.
 * Hlavní menu bude nabízet přehledný návod „Jak hrát“, který uživateli vysvětlí pravidla.
 * Program bude kontrolovat vstupy (např. délku a platnost zadaného slova) a umožní opakované spuštění nové hry bez ukončení aplikace.
 
+## Omezení 
+Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena předem připraveným seznamem slov v poli, nikoliv kompletním slovníkem anglického jazyka. Jde o hru bez ukládání statistik hráče.
+
 ***
 
 ## Etapy vývoje projektu
