@@ -9,14 +9,14 @@ Cílem projektu je vytvořit konzolovou aplikaci v C#, která tuto hru simuluje.
 
 ### Požadavky na výslednou aplikaci
 
-• Základní verze hry bude pracovat s 5písmenným slovem a 6 pokusy; později bude možné volit délku slova (4, 5, nebo 6 písmen).
-• Hráč si na začátku vybere alespoň ze dvou režimů zobrazení výsledků – barevně, nebo textově (slovy).
-• Uživatel bude moci zadávat jednotlivé tipy na slovo prostřednictvím klávesnice.
-• Program bude automaticky vyhodnocovat zadané slovo a určovat správnost jednotlivých písmen i jejich pozic.
-• Během hry bude možné využít nápovědu, která hráči pomůže, ale zároveň ho bude stát jeden pokus.
-• Pokročilá verze umožní výběr z více herních variant: klasický režim, Hard Mode (povinné využití již uhodnutých písmen) a hru na čas.
-• Program bude z hlavního menu nabízet přehledný návod „Jak hrát“, který uživateli vysvětlí pravidla.
-• Program bude kontrolovat vstupy (např. délku a platnost zadaného slova) a umožní opakované spuštění nové hry bez ukončení aplikace.
+* • Základní verze hry bude pracovat s 5písmenným slovem a 6 pokusy; později bude možné volit délku slova (4, 5, nebo 6 písmen).
+* • Hráč si na začátku vybere alespoň ze dvou režimů zobrazení výsledků – barevně, nebo textově (slovy).
+* • Uživatel bude moci zadávat jednotlivé tipy na slovo prostřednictvím klávesnice.
+* • Program bude automaticky vyhodnocovat zadané slovo a určovat správnost jednotlivých písmen i jejich pozic.
+* • Během hry bude možné využít nápovědu, která hráči pomůže, ale zároveň ho bude stát jeden pokus.
+* • Pokročilá verze umožní výběr z více herních variant: klasický režim, Hard Mode (povinné využití již uhodnutých písmen) a hru na čas.
+* • Program bude z hlavního menu nabízet přehledný návod „Jak hrát“, který uživateli vysvětlí pravidla.
+* • Program bude kontrolovat vstupy (např. délku a platnost zadaného slova) a umožní opakované spuštění nové hry bez ukončení aplikace.
 
 ***
 
