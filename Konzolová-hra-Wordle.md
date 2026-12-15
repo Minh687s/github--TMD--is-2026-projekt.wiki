@@ -32,13 +32,18 @@ Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena pře
 ***
 
 ## 1. Etapa  
+### Co budeme řešit
+Návrh hlavního menu a herní smyčky, načtení a náhodný výběr anglického slova ze seznamu, kontrolu uživatelského vstupu (správná délka, pouze písmena), algoritmus porovnání tipu s tajným slovem (včetně správného ošetření opakujících se písmen ve slově), přepínání mezi barevným a textovým výpisem a logiku nápovědy (odhalení písmene a odečtení pokusu).
 
 ***
 
 ## 2. Etapa
+### Co budeme řešit 
+Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova před začátkem hry a zobecnění vykreslování herního plánu i kontroly vstupů tak, aby kód nepočítal natvrdo s pěti znaky, ale přizpůsobil se zvolené délce.
 
 ***
 
 ## 3. Etapa
-
+### Co budeme řešit
+Ukládání historie dosud odhalených písmen a jejich pozic pro kontrolu pravidel v Hard Modu (validace, zda hráč v novém tipu použil všechny dříve zjištěné indicie), měření času pomocí časovače (Stopwatch) v konzolovém prostředí a vyhodnocení prohry při vypršení časového limitu.
 ***
