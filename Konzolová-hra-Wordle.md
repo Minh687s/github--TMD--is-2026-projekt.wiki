@@ -271,8 +271,8 @@ Ukončení programu.
 **Výstup při zadání slova v textovém režimu:**
 **Výstup po použití `?` pro nápovědu ve hře:**
 **Výstup při chybném vstupu:**
-**Výstup pro vyhodnocení uhádnutého slova:*
-**Výstup pří neuhádnutí tajného slova:*
+**Výstup pro vyhodnocení uhádnutého slova:**
+**Výstup pří neuhádnutí tajného slova:**
 
 
 
