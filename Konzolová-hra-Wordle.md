@@ -57,7 +57,7 @@ Výstupem je v hlavním menu stav nastavení zobrazení (BAREVNÝ / TEXTOVÝ) a 
 * bool vyhral = false;
 * bool napovedaPouzita = false;
 
-Pole "slova" uchovává slovník 5písmenných slov, ze kterých program náhodně vybírá hádáné "tajneSlovo". Datový typ `string` je pro slova i hráčův `tip` ideální, protože v C# umožňuje přistupovat k jednotlivým znakům ("char") přímo pomocí indexu. Celočíselné proměnné ("int") slouží k počítání pokusů a výběru pozice pro nápovědu, zatímco logické proměnné ("bool") řídí stavy aplikace (výhra, konec programu, přepínání režimu a čerpání nápovědy).
+Pole `slova` uchovává slovník 5písmenných slov, ze kterých program náhodně vybírá hádáné `tajneSlovo`. Datový typ `string` je pro slova i hráčův `tip` ideální, protože v C# umožňuje přistupovat k jednotlivým znakům (`char`) přímo pomocí indexu. Celočíselné proměnné (datový  typ `int`) slouží k počítání pokusů a výběru pozice pro nápovědu, zatímco logické proměnné (`bool`) řídí stavy aplikace (výhra, konec programu, přepínání režimu a čerpání nápovědy).
 
 **Pozor:** Uživatel při zobrazení nápovědy čísluje písmena ve slově od 1, ale indexy v řetězci začínají nulou. První písmeno slova je tedy uloženo jako `tajneSlovo[0]`, a proto při výpisu nápovědy k indexu přičítáme jedničku (`nahodnyIndex + 1`).
 
@@ -72,19 +72,19 @@ Pole "slova" uchovává slovník 5písmenných slov, ze kterých program náhodn
 
 ### Algoritmus
 
-1. Zobrazíme úvodní obrazovku s názvem hry a počkáme na stisk libovolné klávesy.
-2. Vytvoříme pole 10 předdefinovaných 5písmenných slov, generátor náhodných čísel a výchozí nastavení (barevný režim).
-3. V hlavní smyčce `while` zobrazujeme menu a načítáme volbu uživatele (`1`–`4`). Neplatný vstup ošetříme chybovou hláškou a návratem do menu.
+1. Program zobrazí úvodní obrazovku s názvem hry a čeká na stisk libovolné klávesy.
+2. Pole s deseti 5písmenných slov, generátor náhodných čísel a výchozí nastavení (barevný režim).
+3. V hlavní smyčce `while` zobrazujeme menu a načítáme volbu uživatele (`1`–`4`). Neplatný vstup ošetříme chybovou hláškou a návratem do menu po stisku libovolné klávesy.
 4. Při spuštění hry (volba `1`) náhodně vybereme jedno slovo z pole a vynulujeme počítadlo pokusů.
-5. V herní smyčce načítáme hráčův tip (ořízneme mezery a převedeme na velká písmena):
+5. V herní smyčce načítáme hráčův tip (ořízneme mezery za a před slovem a převedeme na velká písmena):
    * Pokud hráč zadá `?`, zkontrolujeme, zda už nápovědu nepoužil. Pokud ne, odhalíme jedno náhodné písmeno na jeho pozici a přičteme 1 pokus.
    * Pokud tip nemá přesně 5 znaků, vypíšeme varování a pokus nepočítáme.
-   * Platný 5písmenný tip projdeme znak po znaku cyklem `for` a porovnáme s tajným slovem (shoda pozice = zelená / `SPRÁVNĚ`, výskyt jinde ve slově = žlutá / `JINDE`, nevyskytuje se = tmavě šedá / `ŠPATNĚ`).
+   * Platný 5písmenný tip projdeme znak po znaku cyklem `for` a porovnáme s tajným slovem.
 6. Hra končí uhodnutím celého slova nebo vyčerpáním 6 pokusů. Vypíšeme výsledek a po stisku klávesy se vrátíme do hlavního menu.
 
 ### Zdrojový kód – Program.cs
 
-Používáme pouze základní konstrukce: proměnné, jednorozměrné pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy textem a konzolí.
+Používáme pouze základní konstrukce: proměnné, jednorozměrné pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy, textem a konzolí.
 
 ***
 
