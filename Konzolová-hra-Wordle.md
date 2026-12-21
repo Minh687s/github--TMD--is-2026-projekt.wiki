@@ -19,7 +19,7 @@ Cílem projektu je vytvořit konzolovou aplikaci v C#, která tuto hru simuluje.
 * Program bude kontrolovat vstupy (např. délku a platnost zadaného slova) a umožní opakované spuštění nové hry bez ukončení aplikace.
 
 ## Omezení 
-Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena předem připraveným seznamem slov v poli, nikoliv kompletním slovníkem anglického jazyka. Jde o hru bez ukládání statistik hráče.
+Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena předem připraveným seznamem slov v poli, nikoliv kompletním slovníkem anglického jazyka. Jde o hru bez ukládání statistik hráče. 
 
 ***
 
@@ -34,12 +34,23 @@ Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena pře
 ## 1. Etapa  
 ### Co budeme řešit
 Návrh hlavního menu a herní smyčky, načtení a náhodný výběr anglického slova ze seznamu, kontrolu uživatelského vstupu (správná délka, pouze písmena), algoritmus porovnání tipu s tajným slovem (včetně správného ošetření opakujících se písmen ve slově), přepínání mezi barevným a textovým výpisem a logiku nápovědy (odhalení písmene a odečtení pokusu).
+<html>
+<body>
+<!--StartFragment-->
+Vstup | Popis
+-- | --
+libovolná klávesa | Potvrzení přechodu z úvodní obrazovky, návratu z pravidel nebo ukončení hry do menu.
+volba | Číslo od 1 do 4 – výběr akce v hlavním menu (hrát, přepnout zobrazení, pravidla, konec).
+tip | Textový řetězec o délce 5 znaků (slovo) pro hádání, nebo znak ? pro vyvolání nápovědy.
 
+<!--EndFragment-->
+</body>
+</html>
 ***
 
 ## 2. Etapa
 ### Co budeme řešit 
-Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova před začátkem hry a zobecnění vykreslování herního plánu i kontroly vstupů tak, aby kód nepočítal natvrdo s pěti znaky, ale přizpůsobil se zvolené délce.
+Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova před začátkem hry a zobecnění vykreslování herního plánu i kontroly vstupů tak, aby kód nepočítal s pěti znaky, ale přizpůsobil se zvolené délce.
 
 ***
 
