@@ -46,16 +46,18 @@ Návrh hlavního menu a herní smyčky, načtení a náhodný výběr anglickéh
 Výstupem je v hlavním menu stav nastavení zobrazení (BAREVNÝ / TEXTOVÝ) a nabídka možností. Během samotné hry je výstupem vyhodnocení zadaného slova po jednotlivých písmenech – v barevném režimu jsou písmena vypsána vedle sebe (zelená = správné místo, žlutá = písmeno je ve slově jinde, tmavě šedá = písmeno ve slově není), v textovém režimu je každé písmeno vypsáno na nový řádek se slovním označením (SPRÁVNĚ, JINDE, ŠPATNĚ). Na konci hry program vypíše výsledek (gratulaci nebo odhalení tajného slova).
 
 ### Datové struktury
-* string[] slova = {"APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE"};
-* string tajneSlovo;
-* string tip;
-* int maxPokusu = 6;
-* int aktualniPokus = 0; 
-* int nahodnyIndex;
-* bool barevnyRezim = true;
-* bool konecProgramu = false;
-* bool vyhral = false;
-* bool napovedaPouzita = false;
+```csharp
+string[] slova = {"APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE"};
+string tajneSlovo;
+string tip;
+int maxPokusu = 6;
+int aktualniPokus = 0; 
+int nahodnyIndex;
+bool barevnyRezim = true;
+bool konecProgramu = false;
+bool vyhral = false;
+bool napovedaPouzita = false;
+```
 
 Pole `slova` uchovává slovník 5písmenných slov, ze kterých program náhodně vybírá hádáné `tajneSlovo`. Datový typ `string` je pro slova i hráčův `tip` ideální, protože v C# umožňuje přistupovat k jednotlivým znakům (`char`) přímo pomocí indexu. Celočíselné proměnné (datový  typ `int`) slouží k počítání pokusů a výběru pozice pro nápovědu, zatímco logické proměnné (`bool`) řídí stavy aplikace (výhra, konec programu, přepínání režimu a čerpání nápovědy).
 
@@ -83,6 +85,7 @@ Pole `slova` uchovává slovník 5písmenných slov, ze kterých program náhodn
 6. Hra končí uhodnutím celého slova nebo vyčerpáním 6 pokusů. Vypíšeme výsledek a po stisku klávesy se vrátíme do hlavního menu.
 
 ### Zdrojový kód – Program.cs
+Používáme pouze základní konstrukce: proměnné, jednorozměrné pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy, textem a konzolí.
 ```csharp
 Console.Clear();
 Console.WriteLine("******************************************");
@@ -250,7 +253,6 @@ while (!konecProgramu)
 }
 Console.Clear();
 ```
-Používáme pouze základní konstrukce: proměnné, jednorozměrné pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy, textem a konzolí.
 
 ***
 
