@@ -34,18 +34,16 @@ Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena pře
 ## 1. Etapa  
 ### Co budeme řešit
 Návrh hlavního menu a herní smyčky, načtení a náhodný výběr anglického slova ze seznamu, kontrolu uživatelského vstupu (správná délka, pouze písmena), algoritmus porovnání tipu s tajným slovem (včetně správného ošetření opakujících se písmen ve slově), přepínání mezi barevným a textovým výpisem a logiku nápovědy (odhalení písmene a odečtení pokusu).
-<html>
-<body>
-<!--StartFragment-->
-Vstup | Popis
--- | --
-libovolná klávesa | Potvrzení přechodu z úvodní obrazovky, návratu z pravidel nebo ukončení hry do menu.
-volba | Číslo od 1 do 4 – výběr akce v hlavním menu (hrát, přepnout zobrazení, pravidla, konec).
-tip | Textový řetězec o délce 5 znaků (slovo) pro hádání, nebo znak ? pro vyvolání nápovědy.
 
-<!--EndFragment-->
-</body>
-</html>
+### Vstupy a výstupy
+| Vstup | Popis |
+| :--- | :--- |
+| **libovolná klávesa** | Potvrzení přechodu z úvodní obrazovky, návratu z pravidel nebo ukončení hry do menu. |
+| `volba` | Číslo od `1` do `4` – výběr akce v hlavním menu (hrát, přepnout zobrazení, pravidla, konec). |
+| `tip` | Textový řetězec o délce 5 znaků (slovo) pro hádání, nebo znak `?` pro vyvolání nápovědy. |
+
+Výstupem je v hlavním menu stav nastavení zobrazení (BAREVNÝ / TEXTOVÝ) a nabídka možností. Během samotné hry je výstupem vyhodnocení zadaného slova po jednotlivých písmenech – v barevném režimu jsou písmena vypsána vedle sebe (zelená = správné místo, žlutá = písmeno je ve slově jinde, tmavě šedá = písmeno ve slově není), v textovém režimu je každé písmeno vypsáno na nový řádek se slovním označením (SPRÁVNĚ, JINDE, ŠPATNĚ). Na konci hry program vypíše výsledek (gratulaci nebo odhalení tajného slova).
+
 ***
 
 ## 2. Etapa
