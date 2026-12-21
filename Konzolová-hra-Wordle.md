@@ -278,9 +278,11 @@ Ukončení programu.
 **Výstup po použití `?` pro nápovědu ve hře:**
 <img width="1106" height="276" alt="Snímek obrazovky 2026-12-21 124104" src="https://github.com/user-attachments/assets/dcc33158-8053-439e-bb6b-5a010ef75f20" />
 **Výstup při chybném vstupu:**
+<img width="1111" height="157" alt="Snímek obrazovky 2026-12-21 131047" src="https://github.com/user-attachments/assets/15e50b68-7510-48a3-8c53-b5d8545f9f65" />
 **Výstup pro vyhodnocení uhádnutého slova:**
+<img width="1091" height="315" alt="Snímek obrazovky 2026-12-21 124026" src="https://github.com/user-attachments/assets/c1c13397-1c0b-4e9a-9634-80d2fbbf55c9" />
 **Výstup pří neuhádnutí tajného slova:**
-
+<img width="1110" height="383" alt="Snímek obrazovky 2026-12-21 131211" src="https://github.com/user-attachments/assets/4bff2ce4-8fed-4534-be86-65d58b1cab89" />
 
 
 
