@@ -264,13 +264,13 @@ Console.Clear();
 **Výstup pro hlavní menu:**
 <img width="1101" height="167" alt="Snímek obrazovky 2026-12-21 123525" src="https://github.com/user-attachments/assets/2d8c725b-479e-49d6-bd6c-0c1b90d0af7f" />
 **Výstup při volbě `1` v hlavním menu:**
-
+<img width="1107" height="103" alt="Snímek obrazovky 2026-12-21 131337" src="https://github.com/user-attachments/assets/862dcc62-8b30-4274-ad22-d56d0f2f8b59" />
 **Výstup při volbě `2` v hlavním menu:**
 <img width="1092" height="167" alt="Snímek obrazovky 2026-12-21 123601" src="https://github.com/user-attachments/assets/a9eac353-2036-4cff-b32c-53eb2c6d28f0" />
 **Výstup při volbě `3` v hlavním menu:**
 <img width="1100" height="447" alt="Snímek obrazovky 2026-12-21 123620" src="https://github.com/user-attachments/assets/3632479d-fd4e-481c-b81b-d49696feee6c" />
 **Výstup při volbě `4` v hlavním menu:**
-Ukončení programu.
+<img width="1098" height="70" alt="Snímek obrazovky 2026-12-21 131409" src="https://github.com/user-attachments/assets/dd01c689-6d68-44be-a207-bb08412a74c3" />
 **Výstup při zadání slova v barevném režimu:**
 <img width="1097" height="203" alt="Snímek obrazovky 2026-12-21 124007" src="https://github.com/user-attachments/assets/4106d6e3-fed4-4e68-b81d-89db33fccee1" />
 **Výstup při zadání slova v textovém režimu:**
