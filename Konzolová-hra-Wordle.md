@@ -36,6 +36,7 @@ Hra pracuje výhradně jen s anglickou slovní zásobou, která je tvořena pře
 Návrh hlavního menu a herní smyčky, načtení a náhodný výběr anglického slova ze seznamu, kontrolu uživatelského vstupu (správná délka, pouze písmena), algoritmus porovnání tipu s tajným slovem (včetně správného ošetření opakujících se písmen ve slově), přepínání mezi barevným a textovým výpisem a logiku nápovědy (odhalení písmene a odečtení pokusu).
 
 ### Vstupy a výstupy
+
 | Vstup | Popis |
 | :--- | :--- |
 | **libovolná klávesa** | Potvrzení přechodu z úvodní obrazovky, návratu z pravidel nebo ukončení hry do menu. |
@@ -43,6 +44,32 @@ Návrh hlavního menu a herní smyčky, načtení a náhodný výběr anglickéh
 | `tip` | Textový řetězec o délce 5 znaků (slovo) pro hádání, nebo znak `?` pro vyvolání nápovědy. |
 
 Výstupem je v hlavním menu stav nastavení zobrazení (BAREVNÝ / TEXTOVÝ) a nabídka možností. Během samotné hry je výstupem vyhodnocení zadaného slova po jednotlivých písmenech – v barevném režimu jsou písmena vypsána vedle sebe (zelená = správné místo, žlutá = písmeno je ve slově jinde, tmavě šedá = písmeno ve slově není), v textovém režimu je každé písmeno vypsáno na nový řádek se slovním označením (SPRÁVNĚ, JINDE, ŠPATNĚ). Na konci hry program vypíše výsledek (gratulaci nebo odhalení tajného slova).
+
+### Datové struktury
+string[] slova = {"APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE"};
+string tajneSlovo;
+string tip;
+int maxPokusu = 6;
+int aktualniPokus = 0;
+int nahodnyIndex;
+bool barevnyRezim = true;
+bool konecProgramu = false;
+bool vyhral = false;
+bool napovedaPouzita = false;
+```
+
+Pole `slova` uchovává slovník 5písmenných slov, ze kterých program náhodně vybírá hádáné `tajneSlovo`. Datový typ `string` je pro slova i hráčův `tip` ideální, protože v C# umožňuje přistupovat k jednotlivým znakům (`char`) přímo pomocí indexu. Celočíselné proměnné (`int`) slouží k počítání pokusů a výběru pozice pro nápovědu, zatímco logické proměnné (`bool`) řídí stavy aplikace (výhra, konec programu, přepínání režimu a čerpání nápovědy).
+
+**Pozor:** Uživatel při zobrazení nápovědy čísluje písmena ve slově od 1, ale indexy v řetězci začínají nulou. První písmeno slova je tedy uloženo jako `tajneSlovo[0]`, a proto při výpisu nápovědy k indexu přičítáme jedničku (`nahodnyIndex + 1`).
+
+**Příklad uložení tajného slova `APPLE` a porovnání s tipem `PLANT`:**
+
+| Pozice písmena (pro hráče) | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Index řetězce** | `0` | `1` | `2` | `3` | `4` |
+| **`tajneSlovo`** | `A` | `P` | `P` | `L` | `E` |
+| **`tip` hráče** | `P` | `L` | `A` | `N` | `T` |
+| **Výsledek** | JINDE (žlutá) | JINDE (žlutá) | JINDE (žlutá) | ŠPATNĚ (šedá) | ŠPATNĚ (šedá) |
 
 ***
 
