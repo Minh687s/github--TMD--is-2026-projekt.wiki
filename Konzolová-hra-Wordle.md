@@ -85,7 +85,7 @@ Pole `slova` uchovává slovník 5písmenných slov, ze kterých program náhodn
 6. Hra končí uhodnutím celého slova nebo vyčerpáním 6 pokusů. Vypíšeme výsledek a po stisku klávesy se vrátíme do hlavního menu.
 
 ### Zdrojový kód – Program.cs
-Používáme pouze základní konstrukce: proměnné, jednorozměrné pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy, textem a konzolí.
+Používáme pouze základní konstrukce: proměnné, jednorozměrná pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy, textem a konzolí.
 ```csharp
 Console.Clear();
 Console.WriteLine("******************************************");
@@ -253,6 +253,29 @@ while (!konecProgramu)
 }
 Console.Clear();
 ```
+
+### Uživatelská příručka a ukázka běhu
+1. Spusťte konzolový program a stiskněte libovolnou klávesu pro vstup do hlavního menu.
+2. V menu vyberte možnost `1` pro spuštění nové hry (případně `2` pro přepnutí mezi barevným a textovým režimem, nebo `3` pro zobrazení pravidel).
+3. Zadejte svůj tip – 5písmenné slovo (na velikosti písmen nezáleží). Pokud si nevíte rady, můžete jednou za hru zadat znak `?` pro odhalení jednoho písmene (stojí 1 pokus).
+4. Sledujte vyhodnocení jednotlivých písmen a pokuste se slovo uhodnout do 6 pokusů.
+5. Po skončení hry stiskněte libovolnou klávesu pro návrat do menu, kde můžete spustit další hru nebo program ukončit volbou `4`.
+
+**Výstup pro hlavní menu:**
+**Výstup při volbě `1` v hlavním menu:**
+**Výstup při volbě `2` v hlavním menu:**
+**Výstup při volbě `3` v hlavním menu:**
+**Výstup při volbě `4` v hlavním menu:**
+Ukončení programu.
+**Výstup při zadání slova v barevném režimu:**
+**Výstup při zadání slova v textovém režimu:**
+**Výstup po použití `?` pro nápovědu ve hře:**
+**Výstup při chybném vstupu:**
+**Výstup pro vyhodnocení uhádnutého slova:*
+**Výstup pří neuhádnutí tajného slova:*
+
+
+
 
 ***
 
