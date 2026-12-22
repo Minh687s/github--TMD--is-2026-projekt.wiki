@@ -313,17 +313,47 @@ Slovník je nově rozdělen do tří samostatných jednorozměrných polí (`slo
 
 Úprava programu ve Fázi 2 spočívá v navazujících krocích:
 
-**Rozdělení slovníku podle délky slov:**
+1. **Rozdělení slovníku podle délky slov:**
    Místo jednoho pevného pole program definuje tři samostatná pole (`slova4`, `slova5`, `slova6`). Před spuštěním samotné hry vytvoříme proměnnou `string[]? zvolenySlovnik = null;`, která zatím neukazuje na žádný slovník (hodnota `null` slouží jako příznak, že hráč ještě neprovedl platný výběr).
 
-**Vstupní smyčka pro výběr obtížnosti (délky slova):**
+```csharp
+string[] slova4 = { "BOOK", "TREE", "STAR", "FIRE", "WIND", "MOON", "FISH", "SHIP", "GOLD", "TIME" };
+string[] slova5 = { "APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE" };
+string[] slova6 = { "PLANET", "ORANGE", "CASTLE", "FRIEND", "ROCKET", "SUMMER", "WINTER", "BRIDGE", "FOREST", "SILVER" };
+```
+
+2. **Vstupní smyčka pro výběr obtížnosti (délky slova):**
    Program vstoupí do cyklu `while (zvolenySlovnik == null)`, který se opakuje tak dlouho, dokud uživatel nezadá platnou volbu:
    * Vypíše nabídku `1` (4 písmena), `2` (5 písmen) a `3` (6 písmen).
    * Načte vstup uživatele a očistí ho od mezer pomocí `.Trim()`.
    * Podmínkou `if - else if` přiřadí do proměnné `zvolenySlovnik` odkaz na odpovídající pole (např. při volbě `"1"` se `zvolenySlovnik` nastaví na `slova4`). Tím se podmínka `zvolenySlovnik == null` stane nepravdivou a cyklus skončí.
    * Pokud uživatel zadá cokoliv jiného (větev `else`), `zvolenySlovnik` zůstane `null`, program vypíše chybovou hlášku a cyklus se spustí znovu.
 
-**Zobecnění:**
+```csharp
+string[]? zvolenySlovnik = null; // Používá se nullable typ, aby bylo možné zkontrolovat, zda byl slovník vybrán
+while (zvolenySlovnik == null)
+{
+    Console.WriteLine("=== VÝBĚR DÉLKY SLOVA ===");
+    Console.WriteLine("1. 4 písmena");
+    Console.WriteLine("2. 5 písmen");
+    Console.WriteLine("3. 6 písmen");
+    Console.Write("Vyberte délku slova (1-3): ");
+    string volbaDelky = (Console.ReadLine() ?? "").Trim();
+
+    if (volbaDelky == "1") zvolenySlovnik = slova4;
+    else if (volbaDelky == "2") zvolenySlovnik = slova5;
+    else if (volbaDelky == "3") zvolenySlovnik = slova6;
+    else
+    {
+        Console.Clear();
+        Console.WriteLine("Neplatná volba! Zadejte číslo 1 až 3.");
+        Console.WriteLine();
+    }
+}
+
+```
+
+3. **Zobecnění:**
    Z vybraného pole se náhodně vylosuje `tajneSlovo`. Zbytek programu nepoužívá pevné číslo, ale čte aktuální délku přímo z vlastnosti `tajneSlovo.Length`:
    * **Kontrola vstupu:** Podmínka `tip.Length != tajneSlovo.Length` automaticky hlídá 4, 5 nebo 6 znaků podle zvolené sady.
    * **Vykreslování výsledku:** Cyklus `for (int i = 0; i < tip.Length; i++)` projde přesně tolik znaků, kolik má zvolené slovo, a vykreslí barevný nebo 
