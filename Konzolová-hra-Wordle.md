@@ -284,6 +284,17 @@ Console.Clear();
 **Výstup pří neuhádnutí tajného slova:**
 <img width="1110" height="383" alt="Snímek obrazovky 2026-12-21 131211" src="https://github.com/user-attachments/assets/4bff2ce4-8fed-4534-be86-65d58b1cab89" />
 
+### Vyhodnocení etapy a aktualizace plánu
+
+| Oblast | Záznam |
+| :--- | :--- |
+| **Plán etapy** | Vytvořit základní hratelnou konzolovou verzi hry Wordle pro 5písmenná slova s menu, nápovědou a přepínáním barevného a textového režimu. |
+| **Implementace** | Implementována hlavní herní smyčka pro 6 pokusů, slovník 10 slov, ošetření vstupů (`.Trim()`, `.ToUpper()`), nápověda (`?`) a obrazovka s pravidly. |
+| **Výsledky testování** | Otestováno na sadě vstupů (správná i chybná délka slova, malá písmena, neplatné volby v menu, opakovaná nápověda). Všechny scénáře proběhly bez pádu aplikace. |
+| **Zjištěné problémy a zpětná vazba** | Zjištěno omezení při vyhodnocování duplicitních písmen v tipu (druhé stejné písmeno se obarví žlutě, i když je ve slově jen jednou) a malá slovní zásoba (pouze 10 slov). Zpětná vazba ocenila přehlednost a možnost textového režimu. |
+| **Změna původního plánu** | Původní plán rozšiřujeme o možnost volby obtížnosti (délky slova 4, 5 nebo 6 písmen). |
+| **Následující krok** | Rozdělení slovníku podle počtu písmen, přidání nabídky výběru délky slova před hrou a zobecnění herní smyčky. |
+
 ***
 
 ## 2. Etapa
@@ -586,6 +597,17 @@ Console.Clear();
 <img width="1086" height="180" alt="Snímek obrazovky 2026-12-22 092311" src="https://github.com/user-attachments/assets/81e4a3dc-5593-42d9-844d-3fbd82c91fae" />
 **Výstup při neplatném tipu:**
 <img width="1092" height="202" alt="Snímek obrazovky 2026-12-22 084928" src="https://github.com/user-attachments/assets/0cd49d0f-fee6-4a0d-9e4b-412945963bde" />
+
+### Vyhodnocení etapy a aktualizace plánu
+| Oblast | Záznam |
+| :--- | :--- |
+| **Plán etapy** | Rozdělit slovník podle počtu písmen (4, 5 a 6), přidat nabídku pro výběr délky slova před hrou a zobecnit vykreslování i kontrolu vstupů. |
+| **Implementace** | Vytvořena tři pole slov (`slova4`, `slova5`, `slova6`), přidána vstupní smyčka pro výběr délky pomocí `string[]?` a všechny kontroly, nápovědy i cykly mají dynamickou délku `tajneSlovo.Length`. |
+| **Výsledky testování** | Otestovány všechny tři úrovně délky slova (4, 5 i 6 písmen), zadávání slov nesprávné délky, neplatné volby při výběru. Vykreslování i vyhodnocení se správně přizpůsobilo. |
+| **Zjištěné problémy a zpětná vazba** | Zachyceno varování kompilátoru CS8600 při inicializaci proměnné na `null` (vyřešeno pomocí nullable typu `string[]?`) a upravena hláška při chybném výběru délky. Stále přetrvává omezení u duplicitních písmen a omezení slovníku. |
+| **Změna původního plánu** | Zvažujeme opravu duplicitních písmen. |
+| **Následující krok** | Modifikace hry: klasický režim, hra na čas, hard mode. |
+
 ***
 
 ## 3. Etapa
