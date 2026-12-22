@@ -76,13 +76,13 @@ Pole `slova` uchovává slovník 5písmenných slov, ze kterých program náhodn
 
 1. Program zobrazí úvodní obrazovku s názvem hry a čeká na stisk libovolné klávesy.
 2. Pole s deseti 5písmenných slov, generátor náhodných čísel a výchozí nastavení (barevný režim).
-3. V hlavní smyčce `while` zobrazujeme menu a načítáme volbu uživatele (`1`–`4`). Neplatný vstup ošetříme chybovou hláškou a návratem do menu po stisku libovolné klávesy.
-4. Při spuštění hry (volba `1`) náhodně vybereme jedno slovo z pole a vynulujeme počítadlo pokusů.
-5. V herní smyčce načítáme hráčův tip (ořízneme mezery za a před slovem a převedeme na velká písmena):
-   * Pokud hráč zadá `?`, zkontrolujeme, zda už nápovědu nepoužil. Pokud ne, odhalíme jedno náhodné písmeno na jeho pozici a přičteme 1 pokus.
-   * Pokud tip nemá přesně 5 znaků, vypíšeme varování a pokus nepočítáme.
-   * Platný 5písmenný tip projdeme znak po znaku cyklem `for` a porovnáme s tajným slovem.
-6. Hra končí uhodnutím celého slova nebo vyčerpáním 6 pokusů. Vypíšeme výsledek a po stisku klávesy se vrátíme do hlavního menu.
+3. V hlavní smyčce `while` zobrazuje menu a načítá volby pro uživatele (`1`–`4`). Neplatný vstup - chybová hláška s návratem do menu po stisku libovolné klávesy.
+4. Při spuštění hry (volba `1`) se náhodně vybere jedno slovo z pole a vynuluje se počítadlo pokusů.
+5. V herní smyčce načte hráčův tip (ořízne mezery za a před slovem a převede na velká písmena):
+   * Pokud hráč zadá `?`, zkontroluje, zda už nápovědu nepoužil. Pokud ne, odhalí jedno náhodné písmeno a jeho pozici a přičte 1 pokus.
+   * Pokud tip nemá přesně 5 znaků, vypíše varování a pokus nepočítá.
+   * Platný 5písmenný tip projde znak po znaku cyklem `for` a porovná s tajným slovem.
+6. Hra končí uhodnutím celého slova nebo vyčerpáním 6 pokusů. Vypíše výsledek a po stisku klávesy se vrací do hlavního menu.
 
 ### Zdrojový kód – Program.cs
 Používáme pouze základní konstrukce: proměnné, jednorozměrná pole, podmínky (`if-else`), cykly (`while`, `for`), práce s barvy, textem a konzolí.
@@ -284,8 +284,6 @@ Console.Clear();
 **Výstup pří neuhádnutí tajného slova:**
 <img width="1110" height="383" alt="Snímek obrazovky 2026-12-21 131211" src="https://github.com/user-attachments/assets/4bff2ce4-8fed-4534-be86-65d58b1cab89" />
 
-
-
 ***
 
 ## 2. Etapa
@@ -311,6 +309,232 @@ Slovník je nově rozdělen do tří samostatných jednorozměrných polí (`slo
 | **Index řetězce** | `0` | `1` | `2` | `3` | `4` | `5` |
 | **`tajneSlovo`** | `P` | `L` | `A` | `N` | `E` | `T` |
 
+### Algoritmus
+1. Zobrazí úvodní obrazovku s názvem hry a počká na stisk libovolné klávesy.
+2. Tři samostatná pole slov podle délky (4, 5 a 6 písmen), generátor náhodných čísel a výchozí nastavení (barevný režim).
+3. V hlavní smyčce `while` je menu s volbou pro uživatele (`1`–`4`). Neplatný vstup - chybová hláška a návrat do menu.
+4. Při spuštění hry (volba `1`) spustí vnořenou smyčku `while (zvolenySlovnik == null)` a nabídne výběr délky slova (`1` = 4 písmena, `2` = 5 písmen, `3` = 6 písmen). Podle volby na příslušné pole slov, při chybě výběr opakujeme.
+5. Ze zvoleného slovníku se vybere náhodně tajné slovo, vynuluje počítadlo pokusů a progam vypíše délku hádaného slova (`tajneSlovo.Length`).
+6. V herní smyčce se načítá hráčův tip (ořízne mezery a převede na velká písmena):
+   * Pokud hráč zadá `?`, zkontroluje, zda už nápovědu nepoužil. Pokud ne, odhalí jedno náhodné písmeno a pozici, přičteme 1 pokus.
+   * Pokud délka tipu neodpovídá délce tajného slova (`tip.Length != tajneSlovo.Length`): hlášení o neplatné volbě a pokus se nepočítá.
+   * Platný tip projde znak po znaku cyklem `for` do `tip.Length` (automaticky přizpůsobí 4, 5 i 6 znakům) a porovná s tajným slovem (shoda pozice = zelená / `SPRÁVNĚ`, výskyt jinde = žlutá / `JINDE`, nevyskytuje se = tmavě šedá / `ŠPATNĚ`).
+7. Hra končí uhodnutím celého slova nebo vyčerpáním 6 pokusů. Vypíše se výsledek a po stisku klávesy se vrací do hlavního menu.
+
+### Zdrojový kód – Program.cs
+```csharp
+Console.Clear();
+Console.WriteLine("******************************************");
+Console.WriteLine("**************** Wordle ******************");
+Console.WriteLine("******************************************");
+Console.WriteLine("******************************************");
+Console.WriteLine("******************************************");
+Console.WriteLine("******************************************");
+Console.Write("Stiskněte libovolnou klávesu pro vstup do menu:");
+Console.ReadKey();
+
+// Slovníky slov uložený v poli
+string[] slova4 = { "BOOK", "TREE", "STAR", "FIRE", "WIND", "MOON", "FISH", "SHIP", "GOLD", "TIME" };
+string[] slova5 = { "APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE" };
+string[] slova6 = { "PLANET", "ORANGE", "CASTLE", "FRIEND", "ROCKET", "SUMMER", "WINTER", "BRIDGE", "FOREST", "SILVER" };
+Random nahoda = new Random(); // Vytvoření generátoru náhodných čísel
+bool barevnyRezim = true; // true = barvy, false = text
+bool konecProgramu = false;
+
+while (!konecProgramu)
+{
+    Console.Clear();
+    Console.WriteLine("Režim zobrazení: " + (barevnyRezim ? "BAREVNÝ" : "TEXTOVÝ")); // Vypíše do konzole aktuální stav nastavení zobrazení
+    Console.WriteLine("1. Hrát hru...");
+    Console.WriteLine("2. Změnit zobrazení (Barvy / Text)");
+    Console.WriteLine("3. Jak hrát");
+    Console.WriteLine("4. Konec");
+    Console.Write("Vyberte možnost: ");
+    string volba = (Console.ReadLine() ?? "").Trim();  // .Trim() navíc odstraní náhodné mezery před a za vstupem
+
+    if (volba == "1")
+    {
+        Console.Clear();
+        // Nabídka pro výběr délky slova před začátkem hry
+        string[]? zvolenySlovnik = null; // Používá se nullable typ, aby bylo možné zkontrolovat, zda byl slovník vybrán
+        while (zvolenySlovnik == null)
+        {
+            Console.WriteLine("=== VÝBĚR DÉLKY SLOVA ===");
+            Console.WriteLine("1. 4 písmena");
+            Console.WriteLine("2. 5 písmen");
+            Console.WriteLine("3. 6 písmen");
+            Console.Write("Vyberte délku slova (1-3): ");
+            string volbaDelky = (Console.ReadLine() ?? "").Trim();
+
+            if (volbaDelky == "1") zvolenySlovnik = slova4;
+            else if (volbaDelky == "2") zvolenySlovnik = slova5;
+            else if (volbaDelky == "3") zvolenySlovnik = slova6;
+            else
+            {
+                Console.Clear();
+                Console.WriteLine("Neplatná volba! Zadejte číslo 1 až 3.");
+                Console.WriteLine();
+            }
+        }
+
+        Console.Clear();
+        // Zde bude kód hry
+        string tajneSlovo = zvolenySlovnik[nahoda.Next(zvolenySlovnik.Length)].ToUpper(); // Vybere náhodné slovo z pole a převede ho na velká písmena
+        int maxPokusu = 6;
+        int aktualniPokus = 0;
+        bool vyhral = false;
+        bool napovedaPouzita = false;
+        Console.WriteLine($"Hádáte slovo na {tajneSlovo.Length} písmen."); // Informace o délce aktuálního slova pro hráče
+        Console.WriteLine("Tip: Pro nápovědu zadejte '?' (stojí 1 pokus).");
+
+            while (aktualniPokus < maxPokusu && !vyhral) // Hlavní herní smyčka (dokud nevyhrál nebo nedojde k vyčerpání pokusů)
+            {
+                Console.Write($"Pokus {aktualniPokus + 1}/{maxPokusu}: ");
+                // Načte vstup, odstraní mezery, převede na velká písmena a ošetří prázdný vstup
+                string tip = Console.ReadLine()?.Trim().ToUpper() ?? ""; 
+                    if (tip == "?")
+                    {
+                        if (napovedaPouzita)
+                            {
+                                Console.WriteLine("Nápovědu už jste v této hře vyčerpal!");
+                            }
+                            else
+                            {
+                                napovedaPouzita = true;
+                                aktualniPokus++;
+                                int nahodnyIndex = nahoda.Next(tajneSlovo.Length);
+                                Console.WriteLine($"NÁPOVĚDA: Na {nahodnyIndex + 1}. pozici je písmeno '{tajneSlovo[nahodnyIndex]}'.");
+                            }
+                        continue;
+                    }
+                    if (tip.Length != tajneSlovo.Length)
+                    {
+                        Console.WriteLine($"Slovo musí mít přesně {tajneSlovo.Length} písmen!");
+                    }
+                    else  // Když má slovo správnou délku
+                    {
+                        aktualniPokus++; 
+                        if (barevnyRezim) // Pokud je nastaven barevný režim
+                        {   
+                            for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
+                            {
+                                if (tip[i] == tajneSlovo[i])
+                                {
+                                    Console.ForegroundColor = ConsoleColor.DarkGreen; //Jestliže je písmeno na správném místě ve slově
+                                }
+                                else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
+                                {
+                                    Console.ForegroundColor = ConsoleColor.DarkYellow;
+                                }
+                                else
+                                {
+                                    Console.ForegroundColor = ConsoleColor.DarkGray; // Jestliže písmeno ve slově vůbec není
+                                }
+                                Console.Write($" {tip[i]}"); // Vypíše samotné písmeno nastavenou barvou
+                                Console.ResetColor();
+                                Console.Write(" ");
+                            }
+                        } 
+                        else // Pokud je nastaven textový režim
+                        {
+                            for (int i = 0; i < tip.Length; i++) //Cyklus pro vyhodnocení každého písmena ve slově
+                            {
+                                if (tip[i] == tajneSlovo[i])
+                                {
+                                    Console.WriteLine($" {tip[i]} - SPRÁVNĚ"); // Jestliže je písmeno na správném místě ve slově
+                                }
+                                else if (tajneSlovo.Contains(tip[i])) //.Contains(): Jestliže písmeno je vtajném slově
+                                {
+                                    Console.WriteLine($" {tip[i]} - JINDE");
+                                }
+                                else
+                                {
+                                    Console.WriteLine($" {tip[i]} - ŠPATNĚ"); // Jestliže písmeno ve slově vůbec není
+                                }
+                            }
+                        }
+                    }
+                Console.WriteLine();
+                    if (tip == tajneSlovo) // Jestliže hráč uhodl slovo
+                    {
+                        vyhral = true;
+                    }
+            }
+
+        Console.WriteLine();
+            if (vyhral)
+            {
+                Console.WriteLine($"Gratulujeme! Uhodli jste slovo {tajneSlovo} na {aktualniPokus}. pokus.");
+            }
+            else
+            {
+                Console.WriteLine($"Prohráli jste! Tajné slovo bylo: {tajneSlovo}");
+            }
+        Console.Write("Stiskněte libovolnou klávesu pro návrat do menu:");
+        Console.ReadKey();
+    }
+    else if (volba == "2")
+    {
+        barevnyRezim = !barevnyRezim;
+    }
+    else if (volba == "3")
+    {
+        Console.Clear();
+        Console.WriteLine("=== JAK HRÁT ===");
+        Console.WriteLine("Cílem hry je uhodnout tajné slovo (4 až 6 písmen dle výběru) na 6 pokusů.");
+        Console.WriteLine();
+        Console.WriteLine("Vyhodnocení písmen textově po každém pokusu:");
+        Console.WriteLine(" SPRÁVNĚ: Písmeno je ve slově a na správném místě.");
+        Console.WriteLine(" JINDE: Písmeno ve slově je, ale na jiném místě.");
+        Console.WriteLine(" ŠPATNĚ: Písmeno ve slově vůbec není.");
+        Console.WriteLine();
+        Console.WriteLine("Vyhodnocení písmen barevně po každém pokusu:");
+        Console.WriteLine(" ZELENÁ: Písmeno je ve slově a na správném místě.");
+        Console.WriteLine(" ŽLUTÁ: Písmeno ve slově je, ale na jiném místě.");
+        Console.WriteLine(" ŠEDÁ: Písmeno ve slově vůbec není.");
+        Console.WriteLine();
+        Console.WriteLine("Speciální funkce:");
+        Console.WriteLine(" Zobrazení: V hlavním menu lze přepínat mezi barevným a textovým režimem.");
+        Console.WriteLine(" Jak hrát: V hlavním menu lze kliknout na možnost 'Jak hrát' pro zobrazení návodu.");
+        Console.WriteLine(" Nápověda: Během hry si můžete odhalit jedno správné písmeno (stojí 1 pokus). Můžete ji použít pouze jednou za hru.");
+        Console.WriteLine();
+        Console.Write("Stiskněte libovolnou klávesu pro návrat do menu: ");
+        Console.ReadKey(); // Počká na stisk jakékoliv klávesy, než se program vrátí zpět do menu.
+    }
+    else if (volba == "4")
+    {
+        konecProgramu = true;
+    }
+    else
+    {
+        // Zachytí písmena, čísla mimo 1–4 i prázdný vstup
+        Console.WriteLine("Neplatná volba! Zadejte číslo 1 až 4.");
+        Console.WriteLine("Stiskněte libovolnou klávesu pro návrat do menu: ");
+        Console.ReadKey(); // Počká na stisk jakékoliv klávesy, než se program vrátí zpět do menu.
+    }
+}
+Console.Clear();
+```
+
+
+### Uživatelská příručka a ukázka běhu
+1. Spusťte konzolový program a stiskněte libovolnou klávesu pro vstup do hlavního menu.
+2. V menu vyberte možnost `1` pro spuštění nové hry (případně `2` pro přepnutí mezi barevným a textovým režimem, nebo `3` pro zobrazení aktualizovaných pravidel).
+3. Zvolte požadovanou délku slova zadáním čísla `1` (4 písmena), `2` (5 písmen) nebo `3` (6 písmen).
+4. Zadejte svůj tip odpovídající zvolené délce slova (na velikosti písmen nezáleží). Jednou za hru můžete zadat znak `?` pro odhalení jednoho písmene (stojí 1 pokus).
+5. Sledujte vyhodnocení jednotlivých písmen a pokuste se slovo uhodnout do 6 pokusů. Po skončení hry se stiskem klávesy vraťte do menu.
+
+**Výstup menu pro výběr délky slov:**
+<img width="1101" height="160" alt="Snímek obrazovky 2026-12-22 084834" src="https://github.com/user-attachments/assets/a307c204-b6b9-45ee-9afd-4b5dde6eeb64" />
+**Výstup při volbě `1` v menu pro 4 písmena:**
+<img width="1101" height="150" alt="Snímek obrazovky 2026-12-22 084610" src="https://github.com/user-attachments/assets/a4412100-4ea5-4cd1-b7a4-57e4c7b1d089" />
+**Výstup při volbě `2` v menu pro 5 písmen:**
+<img width="1095" height="107" alt="Snímek obrazovky 2026-12-22 085014" src="https://github.com/user-attachments/assets/33bb8393-6eae-445a-92b8-cb36239ba699" />
+**Výstup při volbě `3` v menu pro 6 písmena:**
+<img width="1082" height="97" alt="Snímek obrazovky 2026-12-22 085100" src="https://github.com/user-attachments/assets/8ad29dc9-65d8-444f-a311-b1db9125fbee" />
+**Výstup při neplatné volbě v menu pro výběr délky slov:**
+**Výstup při neplatném tipu:**
+<img width="1092" height="202" alt="Snímek obrazovky 2026-12-22 084928" src="https://github.com/user-attachments/assets/0cd49d0f-fee6-4a0d-9e4b-412945963bde" />
 ***
 
 ## 3. Etapa
