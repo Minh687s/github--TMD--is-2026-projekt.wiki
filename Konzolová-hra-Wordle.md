@@ -290,7 +290,27 @@ Console.Clear();
 
 ## 2. Etapa
 ### Co budeme řešit 
-Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova (4 až 6 písmen dle výběru) před začátkem hry, úprava "Jak hrát". 
+Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova (4 až 6 písmen dle výběru) před začátkem hry, úprava "Jak hrát".
+
+### Vstupy a výstupy
+| `volbaDelky` | Číslo od `1` do `3` – výběr délky hádaného slova před startem hry (`1` = 4 písmena, `2` = 5 písmen, `3` = 6 písmen). | 
+
+### Datové struktury
+```csharp
+string[] slova4 = { "BOOK", "TREE", "STAR", "FIRE", "WIND", "MOON", "FISH", "SHIP", "GOLD", "TIME" };
+string[] slova5 = { "APPLE", "HOUSE", "TRAIN", "LIGHT", "WORLD", "GHOST", "PLANT", "BRAIN", "WATER", "SMILE" };
+string[] slova6 = { "PLANET", "ORANGE", "CASTLE", "FRIEND", "ROCKET", "SUMMER", "WINTER", "BRIDGE", "FOREST", "SILVER" };
+string[]? zvolenySlovnik = null;
+```
+Slovník je nově rozdělen do tří samostatných jednorozměrných polí (`slova4`, `slova5`, `slova6`) podle délky slov. Proměnná `zvolenySlovnik` typu nullable pole (`string[]?`) slouží jako odkaz na sadu slov, kterou si hráč zvolí před začátkem hry – hodnota `null` na začátku indikuje, že výběr ještě neproběhl. Ostatní proměnné a cykly pracují s vlastností `tajneSlovo.Length`, díky čemuž se herní logika i vykreslování automaticky přizpůsobí libovolné zvolené délce bez nutnosti pevných čísel v kódu.
+
+**Příklad uložení tajného slova při volbě délky 6 písmen (`PLANET`):**
+
+| Pozice písmena (pro hráče) | 1 | 2 | 3 | 4 | 5 | 6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Index řetězce** | `0` | `1` | `2` | `3` | `4` | `5` |
+| **`tajneSlovo`** | `P` | `L` | `A` | `N` | `E` | `T` |
+
 ***
 
 ## 3. Etapa
