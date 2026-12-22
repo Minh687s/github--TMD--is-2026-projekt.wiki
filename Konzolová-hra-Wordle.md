@@ -533,6 +533,7 @@ Console.Clear();
 **Výstup při volbě `3` v menu pro 6 písmena:**
 <img width="1082" height="97" alt="Snímek obrazovky 2026-12-22 085100" src="https://github.com/user-attachments/assets/8ad29dc9-65d8-444f-a311-b1db9125fbee" />
 **Výstup při neplatné volbě v menu pro výběr délky slov:**
+<img width="1086" height="180" alt="Snímek obrazovky 2026-12-22 092311" src="https://github.com/user-attachments/assets/81e4a3dc-5593-42d9-844d-3fbd82c91fae" />
 **Výstup při neplatném tipu:**
 <img width="1092" height="202" alt="Snímek obrazovky 2026-12-22 084928" src="https://github.com/user-attachments/assets/0cd49d0f-fee6-4a0d-9e4b-412945963bde" />
 ***
