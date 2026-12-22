@@ -290,8 +290,7 @@ Console.Clear();
 
 ## 2. Etapa
 ### Co budeme řešit 
-Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova před začátkem hry a zobecnění vykreslování herního plánu i kontroly vstupů tak, aby kód nepočítal s pěti znaky, ale přizpůsobil se zvolené délce.
-
+Rozdělení slovníku do více sad podle počtu písmen, přidání nabídky pro výběr délky slova (4 až 6 písmen dle výběru) před začátkem hry, úprava "Jak hrát". 
 ***
 
 ## 3. Etapa
