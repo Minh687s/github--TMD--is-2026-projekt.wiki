@@ -621,7 +621,7 @@ Console.Clear();
 | :--- | :--- |
 | `volbaModu` | Číslo od `1` do `3` – výběr herního módu (`1` = Klasický, `2` = Hard Mode, `3` = Hra na čas). |
 
-**Výstupem** je nabídka výběru herního módu a následně aktivní režim zobrazený v záhlaví hry. U **Hry na čas** program před každým pokusem vypisuje zbývající počet sekund (`[Zbývající čas: X s]`). U **Hard Modu** vypisuje konkrétní varování při nedodržení odhalených písmen (např. chybějící písmeno na konkrétní pozici). Na konci hry program rozlišuje tři stavy: výhru, prohru vyčerpáním pokusů a prohru vypršením časového limitu.
+**Výstupem** je nabídka výběru herního módu a následně aktivní režim (barvy či text) zobrazený ve hře. U **Hry na čas** program před každým pokusem vypisuje zbývající počet sekund (`[Zbývající čas: X s]`). U **Hard Modu** vypisuje konkrétní varování při nedodržení odhalených písmen (např. chybějící písmeno na konkrétní pozici). Na konci hry program rozlišuje tři stavy: výhru, prohru vyčerpáním pokusů a prohru vypršením časového limitu.
 
 ```csharp
 string herniMod = "";
@@ -676,13 +676,30 @@ bool casVyprsel = false;
    * **3 – Hra na čas:** Na uhodnutí slova máte přesně 60 sekund. Sledujte odpočet před každým pokusem.
 5. Zadáváním slov (nebo `?` pro nápovědu) se pokuste uhodnout tajné slovo do 6 pokusů. Po skončení hry se libovolnou klávesou vraťte do menu.
 
+**Výstup po kliknutí na "Jak hrát":**
+<img width="1088" height="525" alt="Snímek obrazovky 2026-12-23 095704" src="https://github.com/user-attachments/assets/501de359-722f-44ff-9e48-8f5dad9f8d7a" />
+**Výstup menu pro výběr herního módu:**
+<img width="1096" height="146" alt="Snímek obrazovky 2026-12-23 094808" src="https://github.com/user-attachments/assets/803fa07a-b7ff-4e5b-917e-38115f28be0d" />
+**Výstup při volbě `1` v menu pro klasický mód:**
+<img width="1092" height="177" alt="Snímek obrazovky 2026-12-23 094836" src="https://github.com/user-attachments/assets/ccb06d70-176b-4bec-87b7-ec0e62432295" />
+**Výstup při volbě `2` v menu pro Hard Mode:**
+<img width="1102" height="131" alt="Snímek obrazovky 2026-12-23 094904" src="https://github.com/user-attachments/assets/dde05b2d-61af-43f5-977a-1e1f601930f8" />
+**Výstup při volbě `3` v menu pro hru na čas:**
+<img width="1098" height="253" alt="Snímek obrazovky 2026-12-23 095745" src="https://github.com/user-attachments/assets/046284aa-5537-4ccf-94b5-2fe95ac97e4e" />
+**Výstup při neplatné volbě v menu pro výběr herního módu:**
+<img width="1098" height="152" alt="Snímek obrazovky 2026-12-23 095920" src="https://github.com/user-attachments/assets/15344ffb-eb98-4d6c-8285-3cfd1ed9b342" />
+**Výstup při neplatném tipu v Hard Mode:**
+<img width="1102" height="232" alt="Snímek obrazovky 2026-12-23 095621" src="https://github.com/user-attachments/assets/44c3243f-e514-47d9-8372-c1dabd8ab6ce" />
+**Výstup při vypršení času v hře na čas:**
+<img width="1096" height="507" alt="Snímek obrazovky 2026-12-23 095855" src="https://github.com/user-attachments/assets/c2fb752a-e78d-452b-b716-b4a77e2809ee" />
+
 ### Vyhodnocení etapy a možnosti budoucího rozšíření
 | Oblast | Záznam |
 | :--- | :--- |
 | **Plán etapy** | Rozšířit hru o výběr ze tří herních módů (Klasický mód, Hard Mode a Hra na čas) a zapracovat jejich pravidla do herní smyčky. |
 | **Implementace** | Přidána nabídka výběru módu před hrou, implementována kontrola povinných písmen pro Hard Mode pomocí pole `znamePozice` a řetězce `zlutaPismena` a zaveden 60sekundový odpočet pomocí `DateTime.Now`. |
 | **Výsledky testování** | Otestovány všechny tři herní módy – ověřeno blokování neplatných tahů v Hard Modu (bez odečtu pokusu), zahrnutí písmene z nápovědy do povinných indicií i ukončení hry při vypršení časového limitu. |
-| **Zjištěné problémy a zpětná vazba** | Zjištěno drobné okrajové omezení v Hard Modu při duplicitních písmenech (pokud je jedno stejné písmeno zelené a druhé žluté, kontrola `.Contains()` nevyžaduje druhý výskyt) a chybějící popis módů v obrazovce „Jak hrát“. Vzhledem k ukončení vývoje v této etapě jsou oba body ponechány jako známá omezení. |
+| **Zjištěné problémy a zpětná vazba** |  Stále přetrvává omezení u duplicitních písmen a omezení slovníku. |
 | **Návrhy na budoucí vylepšení** | <ul><li>**Načítání slovníku z externího souboru (`.txt`):** Rozšíření slovní zásoby na stovky slov a kontrola, zda hráč zadává existující slovo.</li><li>**Statistiky a historie her:** Ukládání počtu odehraných her, úspěšnosti a série výher (win streak) do souboru.</li><li>**Přesné vyhodnocení duplicitních písmen:** Úprava algoritmu porovnávání tak, aby správně počítal přesný výskyt opakujících se písmen ve slově i v Hard Modu.</li><li>**Nastavitelná obtížnost časového limitu:** Přizpůsobení limitu podle délky slova (např. 45 s pro 4 písmena, 60 s pro 5 písmen, 75 s pro 6 písmen).</li></ul> |
 
 ***
