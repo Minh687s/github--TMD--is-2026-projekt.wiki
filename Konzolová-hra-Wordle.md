@@ -605,12 +605,84 @@ Console.Clear();
 | **Implementace** | Vytvořena tři pole slov (`slova4`, `slova5`, `slova6`), přidána vstupní smyčka pro výběr délky pomocí `string[]?` a všechny kontroly, nápovědy i cykly mají dynamickou délku `tajneSlovo.Length`. |
 | **Výsledky testování** | Otestovány všechny tři úrovně délky slova (4, 5 i 6 písmen), zadávání slov nesprávné délky, neplatné volby při výběru. Vykreslování i vyhodnocení se správně přizpůsobilo. |
 | **Zjištěné problémy a zpětná vazba** | Zachyceno varování kompilátoru CS8600 při inicializaci proměnné na `null` (vyřešeno pomocí nullable typu `string[]?`) a upravena hláška při chybném výběru délky. Stále přetrvává omezení u duplicitních písmen a omezení slovníku. |
-| **Změna původního plánu** | Zvažujeme opravu duplicitních písmen. |
+| **Změna původního plánu** | Možní přidám něco k problému duplicitních písmen. |
 | **Následující krok** | Modifikace hry: klasický režim, hra na čas, hard mode. |
 
 ***
 
 ## 3. Etapa
 ### Co budeme řešit
-Ukládání historie dosud odhalených písmen a jejich pozic pro kontrolu pravidel v Hard Modu (validace, zda hráč v novém tipu použil všechny dříve zjištěné indicie), měření času pomocí časovače (Stopwatch) v konzolovém prostředí a vyhodnocení prohry při vypršení časového limitu.
+* **Výběr herního módu před startem hry:** Hráč si po zvolení délky slova vybírá ze tří variant obtížnosti a pravidel (Klasický mód, Hard Mode, Hra na čas).
+* **Hard Mode:** Vynucení dodržování odhalených indicií – všechna již nalezená zelená písmena (na přesných pozicích) i žlutá písmena (kdekoli ve slově) musí být použita v každém dalším pokusu. Porušení pravidla neodečte pokus, ale vyžaduje opravu tipu.
+* **Hra na čas:** Zavedení časového limitu 60 sekund na uhodnutí slova pomocí `DateTime.Now`. Před každým tahem se zobrazuje zbývající čas a při jeho vypršení hra automaticky končí.
+
+### Vstupy a výstupy
+| Vstup | Popis |
+| :--- | :--- |
+| `volbaModu` | Číslo od `1` do `3` – výběr herního módu (`1` = Klasický, `2` = Hard Mode, `3` = Hra na čas). |
+
+**Výstupem** je nabídka výběru herního módu a následně aktivní režim zobrazený v záhlaví hry. U **Hry na čas** program před každým pokusem vypisuje zbývající počet sekund (`[Zbývající čas: X s]`). U **Hard Modu** vypisuje konkrétní varování při nedodržení odhalených písmen (např. chybějící písmeno na konkrétní pozici). Na konci hry program rozlišuje tři stavy: výhru, prohru vyčerpáním pokusů a prohru vypršením časového limitu.
+
+```csharp
+string herniMod = "";
+char[] znamePozice = new char[tajneSlovo.Length];
+string zlutaPismena = "";
+int casovyLimitSekund = 60;
+DateTime casStartu = DateTime.Now;
+bool casVyprsel = false;
+```
+
+* **`herniMod` (`string`):** Uchovává zvolený režim (`"1"`, `"2"` nebo `"3"`). Prázdný řetězec `""` na začátku slouží jako podmínka pro opakování výběrové smyčky při chybném zadání.
+* **`znamePozice` (`char[]`):** Jednorozměrné pole znaků o délce tajného slova pro **Hard Mode**. Na indexech, kde hráč již uhodl správné písmeno (nebo použil nápovědu), je uložen příslušný znak; neuhodnuté pozice mají výchozí hodnotu `'\0'`.
+* **`zlutaPismena` (`string`):** Textový řetězec uchovávající bez duplicit všechna písmena, která byla v předchozích tazích vyhodnocena jako přítomná ve slově na jiné pozici.
+* **`casStartu` (`DateTime`):** Časové razítko okamžiku spuštění samotné hry, ze kterého se odečítáním od aktuálního času (`DateTime.Now`) počítá zbývající časový limit.
+
+### Rozbor algoritmu (herní módy)
+1. **Klasický mód:**
+2. **Hard Mode:**
+   Pokud je aktivní `herniMod == "2"`, program po zadání slova se správnou délkou provede dvě kontroly ještě předtím, než přičte pokus:
+   * **Kontrola přesných pozic (zelená):** Projde pole `znamePozice` od indexu `0` do `tajneSlovo.Length - 1`. Pokud na indexu `i` není prázdný znak `'\0'` a zároveň `tip[i] != znamePozice[i]`, nastaví příznak chyby, upozorní hráče na konkrétní pozici a příkazem `continue` vrátí hráče na začátek zadávání bez ztráty pokusu.
+   * **Kontrola obsažených písmen (žlutá):** Projde všechny znaky v řetězci `zlutaPismena` a pomocí metody `.Contains()` ověří, zda je každý z nich obsažen v novém tipu. Při chybě opět vypíše varování a vrátí hráče k novému zadání.
+   * **Ukládání nových indicií:** Při vyhodnocení platného pokusu (i při použití nápovědy `?`) program průběžně zapisuje nově odhalená písmena na přesné pozici do `znamePozice[i]` a písmena jinde ve slově přidává do `zlutaPismena`.
+
+3. **Hra na čas:**
+   Pokud je aktivní `herniMod == "3"`, program při spuštění hry uloží aktuální čas do `casStartu`. V každém průchodu herní smyčkou vypočítá uplynulý čas pomocí `(DateTime.Now - casStartu).TotalSeconds`. Kontrola probíhá dvakrát:
+   * **Před zadáním tipu:** Vypíše zbývající sekundy (pokud je čas `<= 0`, ukončí hru příkazem `break`).
+   * **Ihned po odeslání tipu (`Console.ReadLine()`):** Ověří, zda limit nevypršel během psaní slova na klávesnici. Pokud ano, tip se již nevyhodnotí a hra končí prohrou na čas.
+
+### Algoritmus
+1. Zobrazíme úvodní obrazovku a po stisku klávesy vstoupíme do hlavního menu.
+2. V hlavní smyčce načteme volbu uživatele (`1`–`4`).
+3. Při spuštění hry (volba `1`) nejprve v cyklu načteme délku slova (`4`, `5` nebo `6` písmen) a následně ve druhém cyklu zvolíme herní mód (`1` = Klasický, `2` = Hard Mode, `3` = Hra na čas).
+4. Náhodně vylosujeme tajné slovo, inicializujeme pole `znamePozice`, řetězec `zlutaPismena` a uložíme počáteční čas `casStartu`.
+5. V herní smyčce (dokud zbývají pokusy, hráč nevyhrál a nevypršel čas):
+   * V módu *Hra na čas* zkontrolujeme a vypíšeme zbývající čas.
+   * Načteme hráčův tip a v módu *Hra na čas* znovu ověříme, zda čas nevypršel během psaní.
+   * Pokud hráč zadá `?`, vyhodnotíme nápovědu (v *Hard Modu* uložíme odhalené písmeno do `znamePozice`).
+   * Zkontrolujeme délku slova. V *Hard Modu* navíc ověříme dodržení všech zelených i žlutých písmen; při porušení pravidel pokus nepočítáme.
+   * Vyhodnotíme tip písmeno po písmenu (barevně nebo textově) a aktualizujeme odhalená písmena pro další tahy v *Hard Modu*.
+6. Po skončení smyčky vypíšeme výsledek hry (výhra, prohra na pokusy, nebo vypršení času) a vrátíme se do menu.
+
+```csharp
+```
+
+### Uživatelská příručka a ukázky běhu
+1. Spusťte program a stiskem libovolné klávesy přejděte do hlavního menu.
+2. Zadejte `1` pro spuštění hry.
+3. Vyberte délku hádaného slova (`1` = 4 písmena, `2` = 5 písmen, `3` = 6 písmen).
+4. Vyberte herní mód zadáním čísla `1` až `3`:
+   * **1 – Klasický mód:** Hrajete podle standardních pravidel bez časového či jiného omezení.
+   * **2 – Hard Mode:** Každé písmeno, které již bylo označeno zeleně nebo žlutě (včetně písmena z nápovědy), musíte v dalších tipech znovu použít (zelená na stejném místě, žlutá kdekoli ve slově).
+   * **3 – Hra na čas:** Na uhodnutí slova máte přesně 60 sekund. Sledujte odpočet před každým pokusem.
+5. Zadáváním slov (nebo `?` pro nápovědu) se pokuste uhodnout tajné slovo do 6 pokusů. Po skončení hry se libovolnou klávesou vraťte do menu.
+
+### Vyhodnocení etapy a možnosti budoucího rozšíření
+| Oblast | Záznam |
+| :--- | :--- |
+| **Plán etapy** | Rozšířit hru o výběr ze tří herních módů (Klasický mód, Hard Mode a Hra na čas) a zapracovat jejich pravidla do herní smyčky. |
+| **Implementace** | Přidána nabídka výběru módu před hrou, implementována kontrola povinných písmen pro Hard Mode pomocí pole `znamePozice` a řetězce `zlutaPismena` a zaveden 60sekundový odpočet pomocí `DateTime.Now`. |
+| **Výsledky testování** | Otestovány všechny tři herní módy – ověřeno blokování neplatných tahů v Hard Modu (bez odečtu pokusu), zahrnutí písmene z nápovědy do povinných indicií i ukončení hry při vypršení časového limitu. |
+| **Zjištěné problémy a zpětná vazba** | Zjištěno drobné okrajové omezení v Hard Modu při duplicitních písmenech (pokud je jedno stejné písmeno zelené a druhé žluté, kontrola `.Contains()` nevyžaduje druhý výskyt) a chybějící popis módů v obrazovce „Jak hrát“. Vzhledem k ukončení vývoje v této etapě jsou oba body ponechány jako známá omezení. |
+| **Návrhy na budoucí vylepšení** | <ul><li>**Načítání slovníku z externího souboru (`.txt`):** Rozšíření slovní zásoby na stovky slov a kontrola, zda hráč zadává existující slovo.</li><li>**Statistiky a historie her:** Ukládání počtu odehraných her, úspěšnosti a série výher (win streak) do souboru.</li><li>**Přesné vyhodnocení duplicitních písmen:** Úprava algoritmu porovnávání tak, aby správně počítal přesný výskyt opakujících se písmen ve slově i v Hard Modu.</li><li>**Nastavitelná obtížnost časového limitu:** Přizpůsobení limitu podle délky slova (např. 45 s pro 4 písmena, 60 s pro 5 písmen, 75 s pro 6 písmen).</li></ul> |
+
 ***
